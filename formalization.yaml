@@ -1,0 +1,75 @@
+version: "v0.4"
+project:
+  name: "Sign matrices of all large orders with discrepancy above sqrt(81/50) sqrt(n)"
+  description: >-
+    There are eta > 0 and N such that every order n >= N has an n by n matrix
+    with entries 1 and -1 for which every sign vector x leaves a row sum of
+    A x above (sqrt(81/50) + eta) sqrt(n) in absolute value. So the liminf of
+    the largest normalized discrepancy of sign matrices exceeds
+    sqrt(81/50) = 1.2728. Random Hadamard doubling with signed row
+    permutations, a first moment over signings, an entropy-power bound for
+    the local rate, and a two-atom positive-kernel test.
+  authors: ["Evan Sinclair Smith"]
+  responsible_maintainers: ["Evan Sinclair Smith"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["11K38", "05B20"]
+sources:
+  - title: "Spencer discrepancy constant (six standard deviations suffice), constant 10c"
+    type: "other"
+    authors: ["Terence Tao and contributors"]
+    id: "https://teorth.github.io/optimizationproblems/constants/10c.html"
+    relationship: "formalizes"
+    note: "The page's remarks record a lower bound for the liminf of the normalized discrepancy at large orders. This project proves a larger one for sign matrices. The constant's own lower bound is unchanged. No priority claim."
+  - title: "Three Standard Deviations Suffice While One Does Not"
+    type: "paper"
+    authors: ["Victor Reis", "Zhao Song"]
+    id: "https://arxiv.org/abs/2609.34471"
+    relationship: "background"
+    note: "First explicit asymptotic bound above one from perturbed Hadamard matrices."
+  - title: "C_10c at most 2.778 for all n, and liminf D_n at least 1.00251 for sign matrices"
+    type: "other"
+    authors: ["Alex Gu"]
+    id: "https://github.com/teorth/optimizationproblems/pull/843"
+    relationship: "background"
+    note: "First moment over signings and dense Hadamard orders, kept here. Also the method of the auxiliary upper bound 2.771."
+  - title: "Numerical upper bounds from signed shuffles"
+    type: "other"
+    authors: ["luckyseoul repository authors"]
+    id: "https://github.com/luckyseoul/quadratic-minmax-limit/blob/b66961ffb9407b8272ff1f6ecfc93bcdda9eb72f/evidence/NOTE_2026-12-13_GAUSSIAN_SHUFFLE_BOUND.md"
+    relationship: "background"
+    note: "States a 0.995 switching bound. By this project's own deduction, not checked by the note's author, that statement for arbitrary leaves would imply 200/199 at dense Hadamard orders. The note was not reviewed here."
+  - title: "Strict asymptotic bounds for quadratic sign discrepancy"
+    type: "other"
+    authors: ["Rob Sneiderman"]
+    id: "https://github.com/Robby955/mo-413935-research/blob/f67692ecd8ff441cd98453bc5b0e680009cfe39b/paper/strict_bounds.tex"
+    relationship: "background"
+    note: "Random Hadamard merges, permutation types and smoothed entropy on a different discrepancy question."
+status:
+  scope: "Only Spencer10c.eventual_sign_lower_bound_sqrt_81_div_50. An asymptotic statement with no explicit threshold order. No bound on the constant 10c itself."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: "Proof development, formalization in Lean 4.33.1 and agent review."
+    - method: "agent"
+      framework: "Anthropic Claude"
+      tool_setup: "Port to Lean 4.35.0 and the module system, packaging and statement check."
+  notes: "Evan Sinclair Smith directed the research and chose the problem and sources. The proof and its Lean formalization were produced by AI agents under his direction."
+fidelity:
+  divergences: "The page states the liminf for matrices with entries in [-1,1]. This statement is for sign matrices, which is stronger. Matrices are functions on Fin n. Discrepancy above t is written as every signing having a row sum above t."
+review:
+  status: "agent-reviewed"
+  notes: "Internal agent review only. No external referee and no Palomar acceptance claimed. A private run of the bundled Comparator passed; see VERIFICATION.md."
+alignment:
+  namespace: "Spencer10c"
+  statements:
+    - source: "optimizationproblems constants/10c.md, Further remarks"
+      lean: "Spencer10c.eventual_sign_lower_bound_sqrt_81_div_50"
+      module: "Solution"
+      status: "adapted"
+      note: "For every sufficiently large n there is an n by n sign matrix with discrepancy above c sqrt(n), here with c above sqrt(81/50)."

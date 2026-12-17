@@ -1,0 +1,1 @@
+Third-party licences here cover the upstream materials identified in [NOTICE](../NOTICE). The included PalomarTemplate code consists of `check-lean-sources.py` and `verify-comparator.sh`. The [root licence](../LICENSE) covers the original contributions to this standalone project.
